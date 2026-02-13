@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class PostResource extends JsonResource
+{
+
+    // public static $wrap = null; // ეს გამოიყენება მაშინ როცა არ გვინდა რომ მონაცემები წამოვიდეს ''data : {} ''
+
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'body' => $this->body,
+            'created_at' => $this->created_at->format('Y-m-d H:i:s'),
+            'updated_at' => $this->updated_at->format('Y-m-d H:i:s'),
+            'author' => new UserResource($this->whenLoaded('author')),  // ზოგ შემთხვევაში გვინდა ავტორი მაგალითად get ზე და არ გვინდა post ზე
+        ];
+    }
+}
